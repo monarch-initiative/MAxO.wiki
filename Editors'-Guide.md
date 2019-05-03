@@ -70,11 +70,11 @@ Installing ELK:
 git pull
 ~~~
 
-1. Then, open the file maxo-edit.owl in Protege
+2. Then, open the file maxo-edit.owl in Protege
 
 NOTE: If you get an error in the opening that says "org.xml.sax.SAXParseException: XML document structures must start and end within the same entity." this is an error in reading files from the web. Don't worry about it, just simply wait a few minutes and try again with a fresh opening of Protege.
 
-1. Switch on the Elk reasoner (see how to get plugins above). If you are making changes, be sure to synchronize the reasoner.
+3. Switch on the Elk reasoner (see how to get plugins above). If you are making changes, be sure to synchronize the reasoner.
 
 ### Edit the ontology in Protege:
 
@@ -107,15 +107,15 @@ NOTE: If you get an error in the opening that says "org.xml.sax.SAXParseExceptio
 * Make sure the Protege reasoner (Elk) is active to investigate any unforeseen and unintended logical inferences.
 * Most terms should have the following items added.
 
-* ** Label.** All lower case.
+* **Label** All lower case.
 
-* ** Definition** (English-language). This should be extended by database_cross_reference (e.g., PMID:123 to provide additional information. _Note, there should be no spaces in the PMID._)
+* **Definition** Should be a complete English sentence. This should be extended by an XREF (e.g., PMID:123 to provide additional information. There is a strong preference for PMID reference, but can use other ontologies or books. _Note, there should be no spaces in the PMID._)
 
-* ** Comment.** This is optional but can be used to provide additional information about the term such as diseases that are characterized by the feature or diagnostic methods that can be used to demonstrate the feature. Use rdfs:comment.
+* **Comment** This is optional but can be used to provide additional information about the term such as diseases that are characterized by the feature or diagnostic methods that can be used to demonstrate the feature. Use rdfs:comment.
 
-* ** database_cross_reference**. Indicate an item in another database that is equivalent to this MAXO term. For instance, MeSH:D058529. We can add a label (e.g., "Single umbilical artery") by the "Annotations" button.
+* **Cross-references or XREFs** Indicate an item in another database that is equivalent to this MAXO term. For instance, MeSH:D058529. We can add a label (e.g., "Single umbilical artery") by the "Annotations" button. Use database_cross_reference
 
-* ** Synonyms.** If possible, add relevant synonyms. Use "has_exact_synonym" for true synonyms (preferred). If needed, use has_related_synonym for words/phrases that are not 100% identical in meaning but are likely to be confused with the main term.
+* **Synonyms** If possible, add relevant synonyms. Use "has_exact_synonym" for true synonyms (preferred). If needed, use has_related_synonym for words/phrases that are not 100% identical in meaning but are likely to be confused with the main term.
 
 * **Additional notes.** Make sure there aren't additional spaces, especially after '.'.  Also, make sure no special characters are introduced.
 
