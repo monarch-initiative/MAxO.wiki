@@ -1,4 +1,3 @@
-# Editors' guide
 (Modified from Human Phenotype Ontology editors' guide)
 
 # SETTING UP
@@ -19,8 +18,8 @@ Especially
 
 ### Setting your ID ranges
 
-Do you have an ID range in the idranges file (hp-idranges.owl), in
-the src/ontology/ directory)? If not, create a GitHub issue.
+Do you have an ID range in the idranges file (maxo-idranges.owl), in
+the src/ontology/directory)? If not, create a GitHub issue.
 
 Ensure that you have Protege configured to generate new URIs in your own range. Note that if you edit multiple files, **you need to check this every time** to ensure that the proper settings are in place. MAXO URIs should look like this:
 http://purl.obolibrary.org/obo/MAXO_0000473
