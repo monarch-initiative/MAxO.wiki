@@ -58,27 +58,23 @@ Installing ELK:
 1. When downloaded, unzip and copy puli and elk jars (two .jar files) in the unpacked directory.
 1. Paste these files in your Protege plugin directory. This is in one of two locations:  
   * ~/.Protege/plugins (note this is usually hidden from finder, but you can see it in the terminal) or
-  * Go to Protege in **Applications** (Finder), right click, 'Show package contents' -> Java -> plugins
+  * Go to Protege in **Applications** (Finder), right-click, 'Show package contents' -> Java -> plugins
 ## GETTING STARTED
 
-### Always start by doing:
+### Use pull requests to make changes:
 
-1. Currently, we are using the HPO-editors group. Email google group at HPO-editors@googlegroups.com to lock the files. Example LOCK MAXO-edit.owl for editing
+1. git pull
 
-~~~
-git pull
-~~~
+1. Create a new branch
 
-2. Then, open the file maxo-edit.owl in Protege
+1. Start editing
 
-NOTE: If you get an error in the opening that says "org.xml.sax.SAXParseException: XML document structures must start and end within the same entity." this is an error in reading files from the web. Don't worry about it, just simply wait a few minutes and try again with a fresh opening of Protege.
-
-3. Switch on the Elk reasoner (see how to get plugins above). If you are making changes, be sure to synchronize the reasoner.
+1. Switch on the Elk reasoner (see how to get plugins above). If you are making changes, be sure to synchronize the reasoner.
 
 ### Edit the ontology in Protege:
 
 1. Find parent term in Protege by searching in the search box (at top of the screen)
-1. Double check that term is not already there
+1. Double-check that term is not already there
 1. Add subclass
 1. Add a label (URI should be auto-generated)
 1. Under annotations, add definition, click OK
@@ -87,9 +83,14 @@ NOTE: If you get an error in the opening that says "org.xml.sax.SAXParseExceptio
 1. dbxref: Your ORCID (if you do not have an ORCID, sign up here: [https://orcid.org/](https://orcid.org/))
 1. Under annotations, add synonyms, if necessary (has_exact_synonym, etc). If applicable, mark the synonyms as an [abbreviation](https://github.com/obophenotype/human-phenotype-ontology/wiki/Abbreviation-synonym-annotation) or [layperson term](https://github.com/obophenotype/human-phenotype-ontology/wiki/Layperson-synonym-annotation).
 
-### Save
+### OR... EDIT using ODK/DOSDP patterns
 
-**do not edit any other files!!!**
+1. To create a new pattern, go to this directory: MAXO/src/patterns/dosdp-patterns and create a new yaml file with proposed pattern.
+1. To create new terms to be generated, go to MAXO/src/patterns/data/manual/ and create a TSV file
+1. On the command line, navigate to MAXO/src/ontology/ and run sh run.sh make templates
+1. commit and save to your branch
+1. If no conflicts, merge to master.
+
 
 ### Commit your changes 
 1. Git
@@ -98,7 +99,7 @@ NOTE: If you get an error in the opening that says "org.xml.sax.SAXParseExceptio
   git commit -m "COMMIT MESSAGE" maxo-edit.owl
   git push
 ~~~
-2. Or you can use a Git GUI like Sourcetree
+2. Or you can use a Git GUI like Sourcetree or GitHub Desktop
 
 ## CREATING NEW TERMS or EDITING (Checklist)
 
@@ -112,9 +113,9 @@ NOTE: If you get an error in the opening that says "org.xml.sax.SAXParseExceptio
 
 * **Comment** This is optional but can be used to provide additional information about the term such as diseases that are characterized by the feature or diagnostic methods that can be used to demonstrate the feature. Use rdfs:comment.
 
-* **Cross-references or XREFs** Indicate an item in another database that is equivalent to this MAXO term. For instance, MeSH:D058529. We can add a label (e.g., "Single umbilical artery") by the "Annotations" button. Use database_cross_reference
+* **Cross-references or XREFs** Indicate an item in another database that is equivalent, a source, or reference to this MAXO term. For instance, MeSH:D058529. We can add a label (e.g., "Single umbilical artery") by the "Annotations" button. Use database_cross_reference
 
-* **Synonyms** If possible, add relevant synonyms. Use "has_exact_synonym" for true synonyms (preferred). If needed, use has_related_synonym for words/phrases that are not 100% identical in meaning but are likely to be confused with the main term.
+* **Synonyms** If possible, add relevant synonyms. Use "has_exact_synonym" for true synonyms (preferred). If needed, use "has broad synonym" or "has narrow synonym" for words/phrases that are not 100% identical in meaning but are likely to be confused with the main term.
 
 * **Additional notes.** Make sure there aren't additional spaces, especially after '.'.  Also, make sure no special characters are introduced.
 
@@ -125,7 +126,7 @@ To close and commit terms that relate to issue #608, for instance, create the te
 git add -u .
 git commit -m "This added NT X. Close #608"
 git push
-(Or use SourceTree to commit.)
+(Or use SourceTree/Github Desktop to commit.)
 
 
 ### SAVING and COMMITTING
@@ -133,11 +134,27 @@ git push
 
 Save and commit regularly. Always describe the changes you have made at a high level in the commit messages. 
 
-*Currently not setup yet is the Error log through Travis. This will be implemented soon.*
+*Currently not set up yet is the Error log through Travis. This will be implemented soon.*
 
 After a commit, Travis will check your changes to make sure they conform to guidelines and do not introduce any inconsistencies - an email will be sent to the editors' list.
 
 You can check on the build here:
-[https://travis-ci.org/obophenotype/human-phenotype-ontology](https://travis-ci.org/obophenotype/human-phenotype-ontology)
+[https://travis-ci.org/monarch-initiative/MAxO/branches](https://travis-ci.org/monarch-initiative/MAxO/branches)
 
 Check for errors in the report, send an email to editors if you cannot determine what the error is.
+
+### RELEASE
+---------------
+Release Pipeline:
+1. Merge all open pull requests
+1. Pull changes from master to local repo
+1. Open cmd
+1. Cd src/ontology
+1. Create new branch (git checkout -B newbranch)
+1. Sh run.sh make templates
+1. Sh run.sh make prepare_release -B
+1. Commit all changed files to Github branch (nico will review pull request)
+1. Request a curator to review, then merge to master
+1. Click on code -> releases
+1. Make new release, https://github.com/monarch-initiative/MAxO/releases/new
+1. In Tag version: write v2019-10-13, everything else, write as you see fit. Hit: “Save”
