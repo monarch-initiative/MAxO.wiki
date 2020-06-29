@@ -187,4 +187,11 @@ ID|A rdfs:label|AT owl:deprecated^^xsd:boolean|AI IAO:0100001|
 http://purl.obolibrary.org/obo/MAXO_0000156|obsolete antispastic agents|TRUE|http://purl.obolibrary.org/obo/MAXO_0000245|
 http://purl.obolibrary.org/obo/MAXO_0000204|obsolete other antibacterial agents|TRUE|http://purl.obolibrary.org/obo/MAXO_0000061|
 
-
+### Importing a new ontology
+---------------
+1. open MAxO/src/ontology folder
+1. Open Makefile in text editor, search for 'IMPORTS' and add the abbreviation of the new ontology you wish to add.
+1. Open 'catalog-v001.xml in a text editor. Copy and paste the 2 lines of a previously imported ontology, then replace the old ontology name with the new ontology name.
+1. Open maxo-odk.yaml with a text editor. Add id: 'new ontology' to the list of products.
+1. Open maxo-edit.owl file in a text editor. Go to the Import section and copy and paste another import IRI and then change it to the new ontology.
+1. 
