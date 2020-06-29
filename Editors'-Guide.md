@@ -149,7 +149,7 @@ Release Pipeline:
 1. Merge all open pull requests
 1. Pull changes from master to local repo
 1. Open cmd
-1. Cd src/ontology
+1. Cd MAxO/src/ontology
 1. Create new branch (git checkout -B newbranch)
 1. Just in case, update docker:
 * docker pull obolibrary/odkfull
@@ -160,3 +160,31 @@ Release Pipeline:
 1. Click on code -> releases
 1. Make new release, https://github.com/monarch-initiative/MAxO/releases/new
 1. In Tag version: write v2019-10-13, everything else, write as you see fit. Hit: “Save”
+
+### Obsoletion and merging
+---------------
+1. Open the MAxO/src/patterns/templates/ folder. 
+1. To obsolete open obsolete.tsv, and add the IRI for a term you wish to obsolete, the new term label (eg. obsolete term label) and set depreciation to TRUE. 
+1. Then delete everything associated with the term in protege, including logical definitions and 'subclass of'
+1. ONLY OBSOLETE when there is no other option to merge.
+Ex.
+
+| Ontology ID| Label| Obsolete|
+|:---|:---|:---|
+| ID| A rdfs:label| AT owl:deprecated^^xsd:boolean |
+| http://purl.obolibrary.org/obo/MAXO_0000273| obsolete gastrointestinal agents, other| TRUE|
+
+1. To merge, in the same folder, open replaced.tsv
+1. add term IRI, change label name to 'obsolete term label), set depreciation to TRUE, and add the IRI of the term you want to merge to.
+1. Add all info from this term to the term that it should be replaced to manually in protege. Include synonyms, comments, definitions, etc., as necessary.
+1. Then delete everything associated with the term in protege, including logical definitions and 'subclass of'
+1. Merging (or replacing) is the preferred method because it redirects users to the new term without losing the information.
+Ex.
+
+Ontology ID|Label|Obsolete|Replacement Term|
+|:---|:---|:---|:---|
+ID|A rdfs:label|AT owl:deprecated^^xsd:boolean|AI IAO:0100001|
+http://purl.obolibrary.org/obo/MAXO_0000156|obsolete antispastic agents|TRUE|http://purl.obolibrary.org/obo/MAXO_0000245|
+http://purl.obolibrary.org/obo/MAXO_0000204|obsolete other antibacterial agents|TRUE|http://purl.obolibrary.org/obo/MAXO_0000061|
+
+
