@@ -189,9 +189,18 @@ http://purl.obolibrary.org/obo/MAXO_0000204|obsolete other antibacterial agents|
 
 ### Importing a new ontology
 ---------------
-1. open MAxO/src/ontology folder
-1. Open Makefile in text editor, search for 'IMPORTS' and add the abbreviation of the new ontology you wish to add.
-1. Open 'catalog-v001.xml in a text editor. Copy and paste the 2 lines of a previously imported ontology, then replace the old ontology name with the new ontology name.
-1. Open maxo-odk.yaml with a text editor. Add id: 'new ontology' to the list of products.
-1. Open maxo-edit.owl file in a text editor. Go to the Import section and copy and paste another import IRI and then change it to the new ontology.
-1. 
+1. add imports to src/ontology/maxo-odk.yaml
+* i.e., open maxo-odk.yaml in a text editor and add the new ontology under 
+'import_group:
+  products:'
+    ex. - id: obi
+2. in terminal sh run.sh make update_repo
+3. open maxo-edit.owl in text editor add import statement
+* I.e., under 'Ontology(<http://purl.obolibrary.org/obo/maxo.owl>' which is line 12, add a new import statement
+    ex. Import(<http://purl.obolibrary.org/obo/maxo/imports/obi_import.owl>)
+4. open catalog-v001.xml in text editor and add import statement
+* Add at least the .owl statement. The obo file is not a requirement.
+    ex. <uri id="User Entered Import Resolution" name="http://purl.obolibrary.org/obo/maxo/imports/obi_import.owl" uri="imports/obi_import.owl"/>
+   <uri id="User Entered Import Resolution" name="http://purl.obolibrary.org/obo/maxo/imports/obi_import.obo" uri="imports/obi_import.obo"/> 
+5. terminal sh run.sh make imports/obi_import.owl
+6. open maxo-edit.owl in protege and run reasoner to look for unsatisfiable classes
