@@ -2,4 +2,5 @@ Medical Action Ontology wiki
 * [Editors' guide](https://github.com/monarch-initiative/MAxO/wiki/Editors'-Guide)
 * [Avoidance Subontology](Avoidance_Subontology)
 * [Database cross references](https://github.com/monarch-initiative/MAxO/wiki/Database-cross-references)
+* [Release](https://github.com/monarch-initiative/MAxO/wiki/Release)
 * [Ontology Imports](https://github.com/monarch-initiative/MAxO/wiki/Ontology-imports)
