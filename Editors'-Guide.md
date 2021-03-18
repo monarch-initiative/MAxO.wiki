@@ -194,6 +194,12 @@ http://purl.obolibrary.org/obo/MAXO_0000204|obsolete other antibacterial agents|
 'import_group:
   products:'
     ex. - id: obi
+* Note: if the ontology is large, then should use this and increase docker memory
+mport_group:
+  products: 
+    - id: pr
+      use_gzipped: TRUE
+      is_large: TRUE
 2. in terminal sh run.sh make update_repo
 3. open maxo-edit.owl in text editor add import statement
 * I.e., under 'Ontology(<http://purl.obolibrary.org/obo/maxo.owl>' which is line 12, add a new import statement
