@@ -12,12 +12,18 @@ Open a text editor and call the file 'name_of_pattern.yaml'
 - description
 - contributors
 
-ex." pattern_name: specimen_collection_by_location
-pattern_iri: http://purl.obolibrary.org/obo/maxo/patterns/specimen_collection_by_location.yaml
-description: "Collection of biological material, particularly fluids for clinical use"
-contributors:
-    - https://orcid.org/0000-0001-7941-2961
-    - https://orcid.org/0000-0002-7356-1779"
+ex.
 
+> pattern_name: specimen_collection_by_location. 
+
+> pattern_iri: http://purl.obolibrary.org/obo/maxo/patterns/specimen_collection_by_location.yaml   
+
+> description: "Collection of biological material, particularly fluids for clinical use". 
+
+> contributors:   
+
+  - https://orcid.org/0000-0001-7941-2961
+  - https://orcid.org/0000-0002-7356-1779
+>
 
 
