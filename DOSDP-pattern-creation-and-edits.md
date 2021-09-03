@@ -90,6 +90,7 @@ List of contributors orcid IDs for reference and for being able to identify who 
 
 * Name/definition/Annotation fields: There are several different types that all have roughly the same sort of anatomy 
 
+[[img/dosdpannotations.png]]
 
   
 
