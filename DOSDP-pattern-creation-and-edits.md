@@ -102,7 +102,7 @@ List of contributors orcid IDs for reference and for being able to identify who 
 
 TSV files for patterns need to be in this folder: https://github.com/monarch-initiative/MAxO/tree/master/src/patterns/data/manual
 
-These are simple to set up just following basic schema.
+These are simple to set up just following basic schema. Note, the name of the file must exactly match the yaml file, but with TSV suffix.
 [[img/tsvfile.png]]
 
 Note: Defined class and location are the only 2 fields required for the term to be built.
@@ -117,6 +117,14 @@ Note: Defined class and location are the only 2 fields required for the term to 
 - xref: Use this for xref for the entire term. Note, there is no way (currently) to add a xref only for a comment or definition using patterns.
 - syns or synonyms: This is available for adding additional synonyms not built by the pattern. This is the only field where you can include multiple terms, but they must be separated bye " | "
 
+
+# MAXO IDS for patterns
+When not using protege, you have to add your own MAXO IDS.  To do this, use the file stored here: https://github.com/monarch-initiative/MAxO/blob/master/src/patterns/data/todo/MAXO_availableIDs.txt
+
+This is a text file with available IDS. just copy/paste into the TSV files making absolutely sure you delete the IDs in this TSV file that you have used for the DOSDP pattern TSV.
+
+# RUN RELEASE
+- once completed these steps, run the release to generate new terms.
 
 
 
