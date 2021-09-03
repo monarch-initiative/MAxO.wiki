@@ -4,3 +4,4 @@ Medical Action Ontology wiki
 * [Database cross references](https://github.com/monarch-initiative/MAxO/wiki/Database-cross-references)
 * [Release](https://github.com/monarch-initiative/MAxO/wiki/Release)
 * [Ontology Imports](https://github.com/monarch-initiative/MAxO/wiki/Ontology-imports)
+* [DOSDP pattern creation and edits](https://github.com/monarch-initiative/MAxO/wiki/DOSDP-pattern-creation-and-edits)
