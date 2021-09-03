@@ -107,15 +107,15 @@ These are simple to set up just following basic schema.
 
 Note: Defined class and location are the only 2 fields required for the term to be built.
 -defined class: A new or current MAXO id can be used, but if you use a currently created maxo term, all labels will be doubled. Please see below for where to find MAXO ID
--defined class name: This isn't required. If you don't fill anything in, the pattern will generate a label. If you do include something in the this field, it will override the pattern
--location: required field from ontology you want to build a term from
--location label: not required, but it makes it easier to determine what term you are building
--created by: not absolutely required, but it is good to include orcid ID 
--date: Use the current date in this format. Don't worry about the time
--defined class definition: this field overrides the pattern definition.
--comment: use this field if you need to add a comment
--xref: Use this for xref for the entire term. Note, there is no way (currently) to add a xref only for a comment or definition using patterns.
--syns or synonyms: This is available for adding additional synonyms not built by the pattern. This is the only field where you can include multiple terms, but they must be separated bye " | "
+- defined class name: This isn't required. If you don't fill anything in, the pattern will generate a label. If you do include something in the this field, it will override the pattern
+- location: required field from ontology you want to build a term from
+- location label: not required, but it makes it easier to determine what term you are building
+- created by: not absolutely required, but it is good to include orcid ID 
+- date: Use the current date in this format. Don't worry about the time
+- defined class definition: this field overrides the pattern definition.
+- comment: use this field if you need to add a comment
+- xref: Use this for xref for the entire term. Note, there is no way (currently) to add a xref only for a comment or definition using patterns.
+- syns or synonyms: This is available for adding additional synonyms not built by the pattern. This is the only field where you can include multiple terms, but they must be separated bye " | "
 
 
 
