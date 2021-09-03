@@ -63,6 +63,34 @@ List of contributors orcid IDs for reference and for being able to identify who 
    > comment: rdfs:comment
 
    > xref: oio:hasDbXref
+
+* Vars: This is the variable field from the external ontology. These variables are coming from a parallel TSV file with the same name. More information below.
+
+   > vars:
+      
+      > location: "'location'"
+
+* Data Vars: These are the annotation fields that are not based on anotations. These variables are coming from a parallel TSV file with the same name. More information below. Note, these fields only can add a single annotation.
+
+> data_vars:
+
+  > date: "'date'"
+
+  > created_by: "'created_by'"
+
+  > comment: "'comment'"
+
+  > xref: "database cross reference"
+
+* Data list vars: These are annotations that have more than one annotation in the TSV file. In the TSV file, the terms are separated by " | "
+
+> data_list_vars:
+  
+    > syns: xsd:string
+
+* Name/definition/Annotation fields: There are several different types that all have roughly the same sort of anatomy 
+
+
   
 
 
