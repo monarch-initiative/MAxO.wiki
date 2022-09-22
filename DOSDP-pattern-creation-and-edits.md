@@ -123,8 +123,12 @@ When not using protege, you have to add your own MAXO IDS.  To do this, use the 
 
 This is a text file with available IDS. just copy/paste into the TSV files making absolutely sure you delete the IDs in this TSV file that you have used for the DOSDP pattern TSV.
 
-# RUN RELEASE
-- once completed these steps, run the release to generate new terms.
+ # ~~RUN RELEASE~~
+ - ~~once completed these steps, run the release to generate new terms.~~
+
+# UPDATE DEFINITIONS.OWL
+- Previously ran release to update patterns to see terms. However, only need to run definitions update.
+`sh run.sh make ../patterns/definitions.owl IMP=false MIR=false`
 
 
 
