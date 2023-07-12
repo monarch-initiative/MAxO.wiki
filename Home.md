@@ -8,3 +8,4 @@ Medical Action Ontology wiki
 * [Embedding images into the wiki](https://github.com/monarch-initiative/MAxO/wiki/Embedding-images-into-wiki-page)
 * [SPARQL queries](https://github.com/monarch-initiative/MAxO/wiki/SPARQL-Query-notes)
 * [MAxO scope](https://github.com/monarch-initiative/MAxO/wiki/Scope)
+* [OBO ontologies imported](https://github.com/monarch-initiative/MAxO/wiki/OBO-ontologies-imported)
